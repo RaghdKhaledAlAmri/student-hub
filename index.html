@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#101b36" />
+  <title>Student Hub | بوابة الطالب</title>
+  <style>
+    :root{--navy:#101b36;--blue:#3978ff;--cyan:#43d9e8;--ink:#17233d;--muted:#71809b;--bg:#f3f6fc;--line:#e7ecf5;--white:#fff}
+    *{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink)}
+    .top{background:linear-gradient(120deg,#101b36,#1e3970);color:white;padding:28px 5vw 62px}
+    .nav{max-width:1100px;margin:auto;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-size:20px;font-weight:800;letter-spacing:.3px}.brand span{color:var(--cyan)}
+    .pill{border:1px solid #ffffff55;border-radius:30px;padding:8px 13px;font-size:12px;color:#dce7ff}
+    .hero{max-width:1100px;margin:38px auto 0}.hero small{color:#a9c4ff;font-weight:bold}.hero h1{font-size:clamp(28px,5vw,46px);margin:12px 0}.hero p{color:#d5def0;line-height:1.9;max-width:650px;margin:0}
+    main{max-width:1100px;margin:-35px auto 50px;padding:0 20px}
+    .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.stat,.panel{background:white;border:1px solid var(--line);border-radius:18px;box-shadow:0 8px 28px #1a2d5010}
+    .stat{padding:20px}.stat span{color:var(--muted);font-size:13px}.stat strong{display:block;font-size:29px;margin-top:8px;color:var(--navy)}
+    .layout{display:grid;grid-template-columns:1.35fr .8fr;gap:18px;margin-top:18px}.panel{padding:22px}.panel h2{margin:0 0 7px;font-size:19px}.sub{color:var(--muted);font-size:13px;margin:0 0 20px}
+    .form{display:flex;gap:9px;margin-bottom:17px}.form input{min-width:0;flex:1;border:1px solid #dce3ef;border-radius:11px;padding:13px;font:inherit;outline:none}.form input:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3978ff18}
+    button{border:0;border-radius:11px;padding:12px 17px;background:var(--blue);color:white;font:inherit;font-weight:bold;cursor:pointer;transition:.2s}button:hover{filter:brightness(.94);transform:translateY(-1px)}
+    .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}.filter{background:#f0f4fb;color:#50617f;padding:8px 12px;font-size:12px}.filter.active{background:#e8efff;color:#245bd2}
+    ul{list-style:none;padding:0;margin:0}.task{display:flex;align-items:center;gap:11px;padding:13px 2px;border-bottom:1px solid #edf0f6}.task:last-child{border:0}.task input{width:18px;height:18px;accent-color:var(--blue);cursor:pointer}.task .name{flex:1;line-height:1.5}.task.done .name{text-decoration:line-through;color:#9aa5b8}.delete{background:#fff0f0;color:#d34c58;padding:7px 10px;font-size:12px}
+    .empty{text-align:center;color:#91a0b7;padding:28px 8px}.tip{background:#edf5ff;border:1px solid #dceaff;padding:15px;border-radius:13px;color:#385783;font-size:13px;line-height:1.8}.progress{height:10px;background:#edf1f8;border-radius:20px;overflow:hidden;margin:12px 0}.bar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));border-radius:20px;transition:.3s}
+    .sideitem{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #edf0f6;font-size:13px}.sideitem:last-child{border:0}.sideitem span{color:var(--muted)}
+    footer{text-align:center;color:#8793a8;font-size:12px;padding:0 15px 28px}
+    @media(max-width:760px){.layout{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:14px}.stat strong{font-size:24px}.form{flex-direction:column}.form button{width:100%}.top{padding-bottom:55px}}
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="nav"><div class="brand">STUDENT<span>HUB</span></div><div class="pill">لوحة الطالب الذكية</div></div>
+    <div class="hero">
+      <small>YOUR STUDY SPACE</small>
+      <h1>نظّمي دراستك، وحققي أهدافك ✨</h1>
+      <p>مساحة بسيطة تساعدك على متابعة مهامك الدراسية، ومعرفة تقدمك، وتحويل خططك اليومية إلى إنجازات.</p>
+    </div>
+  </header>
+  <main>
+    <section class="stats">
+      <div class="stat"><span>إجمالي المهام</span><strong id="total">0</strong></div>
+      <div class="stat"><span>المهام المكتملة</span><strong id="completed">0</strong></div>
+      <div class="stat"><span>نسبة الإنجاز</span><strong id="rate">0%</strong></div>
+    </section>
+    <section class="layout">
+      <div class="panel">
+        <h2>مهامي الدراسية</h2><p class="sub">أضيفي مهمة جديدة، ثم حدديها عند إنجازها.</p>
+        <form class="form" id="taskForm"><input id="taskInput" maxlength="90" placeholder="مثال: مراجعة محاضرة الحوسبة السحابية..." required /><button type="submit">+ إضافة مهمة</button></form>
+        <div class="filters">
+          <button class="filter active" data-filter="all">كل المهام</button>
+          <button class="filter" data-filter="active">قيد التنفيذ</button>
+          <button class="filter" data-filter="done">مكتملة</button>
+        </div>
+        <ul id="taskList"></ul>
+        <div class="empty" id="empty">لا توجد مهام بعد. أضيفي أول مهمة وابدئي الإنجاز!</div>
+      </div>
+      <aside class="panel">
+        <h2>ملخص التقدم</h2><p class="sub">تابعي إنجازك خطوة بخطوة.</p>
+        <div style="display:flex;justify-content:space-between;font-size:13px"><b>التقدم الكلي</b><b id="progressText">0%</b></div>
+        <div class="progress"><div class="bar" id="progressBar"></div></div>
+        <div class="sideitem"><b>المتبقي</b><span id="remaining">0 مهمة</span></div>
+        <div class="sideitem"><b>حالتك</b><span id="status">جاهزة للبداية</span></div>
+        <div class="tip" style="margin-top:18px">💡 <b>نصيحة اليوم</b><br/>قسّمي المهام الكبيرة إلى خطوات صغيرة، وابدئي بالأهم.</div>
+      </aside>
+    </section>
+  </main>
+  <footer>Student Hub · A simple interactive cloud-ready demo</footer>
+  <script>
+    const starter = [
+      {id:1,text:"مراجعة محاضرة الحوسبة السحابية",done:false},
+      {id:2,text:"إنهاء واجب البرمجة",done:true},
+      {id:3,text:"الاستعداد للاختبار القادم",done:false}
+    ];
+    let tasks = JSON.parse(localStorage.getItem("studentHubTasks") || "null") || starter;
+    let filter = "all";
+    const $ = id => document.getElementById(id);
+    function save(){localStorage.setItem("studentHubTasks",JSON.stringify(tasks));render()}
+    function render(){
+      const total=tasks.length, completed=tasks.filter(t=>t.done).length, rate=total?Math.round(completed/total*100):0;
+      $("total").textContent=total;$("completed").textContent=completed;$("rate").textContent=rate+"%";
+      $("progressText").textContent=rate+"%";$("progressBar").style.width=rate+"%";
+      $("remaining").textContent=(total-completed)+" مهمة";$("status").textContent=rate===100&&total?"إنجاز رائع! 🎉":total?"مستمرة في التقدم":"جاهزة للبداية";
+      const visible=tasks.filter(t=>filter==="all"||(filter==="active"&&!t.done)||(filter==="done"&&t.done));
+      $("taskList").innerHTML="";
+      visible.forEach(task=>{
+        const li=document.createElement("li");li.className="task"+(task.done?" done":"");
+        const check=document.createElement("input");check.type="checkbox";check.checked=task.done;check.setAttribute("aria-label","تحديد المهمة مكتملة");check.onchange=()=>{task.done=check.checked;save()};
+        const name=document.createElement("span");name.className="name";name.textContent=task.text;
+        const del=document.createElement("button");del.className="delete";del.textContent="حذف";del.onclick=()=>{tasks=tasks.filter(t=>t.id!==task.id);save()};
+        li.append(check,name,del);$("taskList").append(li);
+      });
+      $("empty").style.display=visible.length?"none":"block";
+    }
+    $("taskForm").addEventListener("submit",e=>{e.preventDefault();const text=$("taskInput").value.trim();if(!text)return;tasks.unshift({id:Date.now(),text,done:false});$("taskInput").value="";save()});
+    document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>{filter=btn.dataset.filter;document.querySelectorAll(".filter").forEach(b=>b.classList.toggle("active",b===btn));render()}));
+    render();
+  </script>
+</body>
+</html>
